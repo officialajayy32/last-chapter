@@ -58,10 +58,10 @@ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='htt
 .card h3{font-family:"Cormorant Garamond",serif;font-size:24px;margin:8px 0}
 .card p{font-size:9px;line-height:1.8;color:#cbb99d}
 .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:550px;margin:27px auto}
-.photo{aspect-ratio:4/3;background:linear-gradient(140deg,#785738,#2a1a10);border:7px solid var(--paper);outline:1px solid var(--gold);outline-offset:-4px;color:var(--paper);position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.35s}
+.photo{pointer-events:auto;z-index:5;aspect-ratio:4/3;background:linear-gradient(140deg,#785738,#2a1a10);border:7px solid var(--paper);outline:1px solid var(--gold);outline-offset:-4px;color:var(--paper);position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.35s}
 .photo:nth-child(even){transform:translateY(12px)}
 .photo:hover{transform:scale(1.04);z-index:3}
-.photo-inner{border:1px solid #d5b57c;margin:7px;width:calc(100% - 14px);height:calc(100% - 14px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#21170f40}
+.photo-inner{pointer-events:none;border:1px solid #d5b57c;margin:7px;width:calc(100% - 14px);height:calc(100% - 14px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#21170f40}
 .photo .symbol{font-size:30px}
 .photo h3{font-family:"Playfair Display",serif;font-weight:500;font-size:20px}
 .photo small{font-size:8px;letter-spacing:2px}
@@ -88,7 +88,6 @@ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='htt
 #counter{font-size:9px;letter-spacing:2px;color:var(--muted);min-width:45px}
 #progress{position:absolute;bottom:0;left:0;width:100%;height:3px;background:#ffffff15;z-index:35}
 #progressBar{height:100%;width:0;background:var(--gold2);transition:width .5s}
-#playBtn{position:absolute;right:28px;bottom:84px;z-index:30;background:transparent;border:1px solid #bd965c80;color:var(--gold2);padding:8px 12px;font-size:9px;letter-spacing:2px}
 #startOverlay{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:30px;background:#1b120d;transition:opacity 1s,visibility 1s}
 #startOverlay.hide{opacity:0;visibility:hidden;pointer-events:none}
 .envelope-area{text-align:center;width:100%;max-width:500px}
@@ -96,7 +95,7 @@ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='htt
 .envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(35deg,transparent 49%,#bd965c60 50%,transparent 51%),linear-gradient(-35deg,transparent 49%,#bd965c60 50%,transparent 51%)}
 .seal{width:63px;height:63px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#e5c38b,#805326);display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",serif;font-size:26px;color:#392516;z-index:2;box-shadow:0 3px 15px #0007}
 #skip{position:absolute;bottom:20px;right:24px;z-index:65;background:transparent;border:0;color:#a78a63;font-size:9px;letter-spacing:2px}
-#toast{position:fixed;z-index:70;bottom:95px;left:50%;transform:translateX(-50%);background:#e9d8b7;color:#352416;padding:13px 20px;font-size:12px;max-width:90%;text-align:center;display:none;box-shadow:0 5px 30px #0008}
+#toast{position:fixed;z-index:100;pointer-events:none;bottom:95px;left:50%;transform:translateX(-50%);background:#e9d8b7;color:#352416;padding:13px 20px;font-size:12px;max-width:90%;text-align:center;display:none;box-shadow:0 5px 30px #0008}
 @media(max-width:600px){
 .slide{padding:75px 23px 105px}
 #topbar{left:27px;right:27px;top:25px;font-size:8px}
@@ -112,7 +111,6 @@ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='htt
 .photo .symbol{font-size:23px}
 .invite-grid{grid-template-columns:1fr}
 .invite-grid div{border-right:0;border-bottom:1px solid #bd965c55}
-#playBtn{bottom:83px;right:23px}
 #controls{gap:9px}
 .nav{width:39px;height:39px}
 #dots{gap:4px}
@@ -159,7 +157,7 @@ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='htt
 <div class="eyebrow">A SPECIAL INVITATION</div>
 <div class="envelope"><div class="seal">XII</div></div>
 <div class="ornament">❧ ── ✧ ── ❧</div>
-<h1 class="title" ="font-size:clamp(38px,8vw,65px)">A Letter<br><em>For Our Memories</em></h1>
+<h1 class="title" style="font-size:clamp(38px,8vw,65px)">A Letter<br><em>For Our Memories</em></h1>
 <p class="subtitle">Some invitations are not just for an event.<br>They are for a lifetime of memories.</p>
 <button class="primary" onclick="begin()">OPEN THE INVITATION ✧</button>
 </div>
@@ -343,12 +341,11 @@ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='htt
 
 </div>
 
-<button id="playBtn" onclick="togglePlay()">Ⅱ PAUSE</button>
 
 <div id="controls">
 <button class="nav" onclick="prev()" aria-label="Previous slide">‹</button>
 <div id="dots"></div>
-<span id="counter">01 / 15</span>
+<span id="counter">01 / 14</span>
 <button class="nav" onclick="next()" aria-label="Next slide">›</button>
 </div>
 
@@ -363,10 +360,9 @@ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='htt
 <p class="subtitle">Before this chapter closes,<br>let's relive every beautiful moment.</p>
 <button class="primary" onclick="begin()">OPEN Box ♡</button>
 </div>
-<div id="toast"></div>
-  <audio id="bgMusic" loop preload="auto">
-  <source src="music.mp3" type="audio/mpeg">
-  </audio>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
   
@@ -424,17 +420,12 @@ const dots=document.getElementById('dots');
 const progress=document.getElementById('progressBar');
 const counter=document.getElementById('counter');
 const sceneName=document.getElementById('sceneName');
-const playBtn=document.getElementById('playBtn');
-  const music = document.getElementById('bgMusic');
-music.volume = 0.25;
-music.play().catch(() => {});
 
 let current=0;
-let playing=true;
+let playing=false;
 let timer=null;
 let toastTimer=null;
 let started=false;
-const duration=8500;
 
 const sceneLabels=[
 "THE INVITATION",
@@ -448,7 +439,6 @@ const sceneLabels=[
 "THE GRAND CELEBRATION",
 "THE GRAND CELEBRATION",
 "THE GRAND CELEBRATION",
-"THE LAST GOODBYE",
 "THE LAST GOODBYE",
 "THE LAST GOODBYE",
 "THE LAST GOODBYE"
@@ -486,27 +476,10 @@ function next(){
 function prev(){go(Math.max(0,current-1))}
 
 function resetTimer(){
+ // Manual slideshow: slides change only when the visitor chooses Next,
+ // Previous, a dot, a swipe, or an in-slide navigation button.
  clearInterval(timer);
- if(playing && started){
-  timer=setInterval(()=>{
-   if(current<slides.length-1){
-    current++;
-    update();
-   }else pause();
-  },duration);
- }
 }
-function pause(){
- playing=false;
- clearInterval(timer);
- playBtn.textContent='▶ PLAY';
-}
-function resume(){
- playing=true;
- playBtn.textContent='Ⅱ PAUSE';
- resetTimer();
-}
-function togglePlay(){playing?pause():resume()}
 
 function begin(){
  if(started)return;
@@ -514,7 +487,6 @@ function begin(){
   startAmbientMusic();
  document.getElementById('startOverlay').classList.add('hide');
  go(0);
- setTimeout(()=>go(1),1200);
  setTimeout(()=>{
   const el=document.getElementById('countNumber');
   if(el){
@@ -533,7 +505,6 @@ function begin(){
 
 function restart(){
  go(0);
- resume();
  showToast('Welcome back to our story. ♡');
 }
 
@@ -561,7 +532,7 @@ function openLetter(type){
  },
  favorites:{
   title:'My Favorite Peoples,',
-  text:'Thanks to those people who made my life easy to live. They never needed a reason to stay in my life.<br>Special Thankss To You Pagal. ♡'
+  text:'Thanks to those people who made my life easy to live. They never needed a reason to stay in my life.<br> LOST BRAIN CELLS <br>Special Thankss To You Pagal. ♡'
  }
 };
 
@@ -585,7 +556,6 @@ function timeCapsule(){
 }
 
 function celebrate(){
- pause();
  for(let i=0;i<100;i++){
   const el=document.createElement('div');
   el.className='confetti';
@@ -616,10 +586,6 @@ document.addEventListener('touchend',e=>{
 document.addEventListener('keydown',e=>{
  if(e.key==='ArrowRight')next();
  if(e.key==='ArrowLeft')prev();
- if(e.key===' '){
-  e.preventDefault();
-  togglePlay();
- }
 });
 
 const particleBox=document.getElementById('particles');
