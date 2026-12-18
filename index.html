@@ -364,14 +364,70 @@ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='htt
 <button class="primary" onclick="begin()">OPEN Box ♡</button>
 </div>
 <div id="toast"></div>
+  <audio id="bgMusic" loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+  </audio>
 
 <script>
+  
+let audioCtx = null;
+let musicInterval = null;
+let musicStep = 0;
+
+function startAmbientMusic() {
+  if (musicInterval) return;
+
+  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+
+  audioCtx.resume();
+
+  const melody = [
+    523.25, 659.25, 783.99, 659.25,
+    587.33, 698.46, 880, 698.46,
+    523.25, 659.25, 783.99, 1046.5,
+    880, 783.99, 659.25, 587.33
+  ];
+
+  function playNote(freq, delay = 0) {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    osc.type = "sine";
+    osc.frequency.value = freq;
+
+    gain.gain.setValueAtTime(0.0001, audioCtx.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(
+      0.045, audioCtx.currentTime + delay + 0.08
+    );
+    gain.gain.exponentialRampToValueAtTime(
+      0.0001, audioCtx.currentTime + delay + 1.1
+    );
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start(audioCtx.currentTime + delay);
+    osc.stop(audioCtx.currentTime + delay + 1.15);
+  }
+
+  musicInterval = setInterval(() => {
+    playNote(melody[musicStep]);
+    musicStep = (musicStep + 1) % melody.length;
+  }, 480);
+
+  playNote(melody[0]);
+}
+
+  
 const slides=[...document.querySelectorAll('.slide')];
 const dots=document.getElementById('dots');
 const progress=document.getElementById('progressBar');
 const counter=document.getElementById('counter');
 const sceneName=document.getElementById('sceneName');
 const playBtn=document.getElementById('playBtn');
+  const music = document.getElementById('bgMusic');
+music.volume = 0.25;
+music.play().catch(() => {});
 
 let current=0;
 let playing=true;
@@ -455,6 +511,7 @@ function togglePlay(){playing?pause():resume()}
 function begin(){
  if(started)return;
  started=true;
+  startAmbientMusic();
  document.getElementById('startOverlay').classList.add('hide');
  go(0);
  setTimeout(()=>go(1),1200);
@@ -504,7 +561,7 @@ function openLetter(type){
  },
  favorites:{
   title:'My Favorite Peoples,',
-  text:'Thanks to those people who made my life easy to live. They never needed a reason to stay in my life.<br>•lost Brain cells 🧠🤏🏻 <br>Special Thankss To You Pagal. ♡'
+  text:'Thanks to those people who made my life easy to live. They never needed a reason to stay in my life.<br>Special Thankss To You Pagal. ♡'
  }
 };
 
