@@ -127,6 +127,17 @@ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='htt
 .subtitle{margin:10px auto}
 .cards{margin-top:15px}
 }
+.final-footer {
+  margin-top: 35px;
+  text-align: center;
+  color: #e6c58e;
+  font-family: Georgia, serif;
+  font-size: clamp(19px, 5vw, 27px);
+  letter-spacing: 2px;
+  line-height: 1.7;
+  font-style: italic;
+  text-shadow: 0 0 12px rgba(230,197,142,0.3);
+}
 </style>
 </head>
 
@@ -148,7 +159,7 @@ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='htt
 <div class="eyebrow">A SPECIAL INVITATION</div>
 <div class="envelope"><div class="seal">XII</div></div>
 <div class="ornament">❧ ── ✧ ── ❧</div>
-<h1 class="title" style="font-size:clamp(38px,8vw,65px)">A Letter<br><em>For Our Memories</em></h1>
+<h1 class="title" ="font-size:clamp(38px,8vw,65px)">A Letter<br><em>For Our Memories</em></h1>
 <p class="subtitle">Some invitations are not just for an event.<br>They are for a lifetime of memories.</p>
 <button class="primary" onclick="begin()">OPEN THE INVITATION ✧</button>
 </div>
@@ -224,14 +235,15 @@ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='htt
 <h2 class="title">Letters We <em>Never Sent</em></h2>
 <p class="subtitle">Some feelings deserve to be said, even if a little late.</p>
 <div class="letter-stack">
-<button class="letter-btn" onclick="openLetter('friends')">♡ Friends</button>
-<button class="letter-btn" onclick="openLetter('teachers')">✧ Teachers</button>
 <button class="letter-btn" onclick="openLetter('class')">❦ Class XII</button>
+<button class="letter-btn" onclick="openLetter('teachers')">✧ Teachers</button>
+   <button class="letter-btn" onclick="openLetter('favorites')">♡favorites</button>
+
 </div>
 <div class="paper letter-output" id="letterOutput">
 <h2 id="letterTitle">Dear Friends</h2>
 <p id="letterText"></p>
-<div class="smalltext">A LETTER FROM THE HEART</div>
+<div class="smalltext" id="letterFooter">A LETTER FROM THE HEART</div>
 </div>
 </div>
 </section>
@@ -322,6 +334,9 @@ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='htt
 <div class="goldline"></div>
 <p class="smalltext">THE END OF A CHAPTER.<br>THE BEGINNING OF EVERYTHING.</p>
 <button class="primary" onclick="restart()">↻ RELIVE OUR STORY</button>
+  <div class="final-footer">
+  ✦ A Little Surprise From The Most Hated Guy ♡ ✦
+  </div>
 <div class="ornament">✧ ♡ ✧</div>
 </div>
 </section>
@@ -348,10 +363,6 @@ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='htt
 <p class="subtitle">Before this chapter closes,<br>let's relive every beautiful moment.</p>
 <button class="primary" onclick="begin()">OPEN Box ♡</button>
 </div>
-<button id="skip" onclick="begin()">SKIP INTRO ↗</button>
-</div>
-</div>
-
 <div id="toast"></div>
 
 <script>
@@ -491,19 +502,26 @@ function openLetter(type){
   title:'Dear Teachers,',
   text:'Thank you for your patience, guidance and lessons that went far beyond books. You helped shape not only our education but also the people we are becoming. We will carry your words with us.'
  },
- Favorites:{
+ favorites:{
   title:'My Favorite Peoples,',
-  text:'Thanks to my those some peoples, who made my life easy to live, They never needed a reason to stay in my life. ThankYou Pagal.'
+  text:'Thanks to those people who made my life easy to live. They never needed a reason to stay in my life.<br>Special Thankss To You Pagal. ♡'
  }
- };
- const item=data[type];
- document.getElementById('letterTitle').textContent=item.title;
- document.getElementById('letterText').textContent=item.text;
- const box=document.getElementById('letterOutput');
- box.style.display='block';
- box.scrollIntoView({behavior:'smooth',block:'nearest'});
-}
+};
 
+const item=data[type];
+
+document.getElementById('letterTitle').textContent=item.title;
+document.getElementById('letterText').innerHTML=item.text;
+
+document.getElementById('letterFooter').textContent =
+type === 'favorites'
+? 'By: ꧁мя. ιnqυιѕιтor꧂'
+: 'A LETTER FROM THE HEART';
+
+const box=document.getElementById('letterOutput');
+box.style.display='block';
+box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
 function timeCapsule(){
  document.getElementById('capsule').style.display='block';
  document.getElementById('capsule').scrollIntoView({behavior:'smooth',block:'nearest'});
